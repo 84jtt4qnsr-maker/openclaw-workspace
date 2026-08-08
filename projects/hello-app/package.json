@@ -1,0 +1,11 @@
+{
+  "name": "hello-app",
+  "version": "1.0.0",
+  "description": "A simple hello web app",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "test": "node test/app.test.js"
+  },
+  "license": "MIT"
+}
