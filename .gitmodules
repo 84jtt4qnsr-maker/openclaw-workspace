@@ -1,0 +1,6 @@
+[submodule "zari-skills"]
+	path = zari-skills
+	url = https://github.com/84jtt4qnsr-maker/zari-skills.git
+[submodule "zari-memos"]
+	path = zari-memos
+	url = https://github.com/84jtt4qnsr-maker/zari-memos.git
