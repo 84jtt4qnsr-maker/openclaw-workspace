@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "gifgrep",
+  "installedVersion": "1.0.1",
+  "installedAt": 1786186773095,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "3efac86e09cb8885d3fa0a2390569796e0257e9da52879531fc69b7b8f807af3",
+    "integrity": "sha256-PvrIbgnLiIXT+gojkFaXluAlfp2lKHlTH8abe4+AevM="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "1cf64ee164ffffac317b7156d0c107cff8714abe4ae6438387cf27d4a513890c"
+  }
+}

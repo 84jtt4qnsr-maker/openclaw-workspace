@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "tmux",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786186979488,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "b881c54d33096dc9885becd5a83cb70fb3ed3f364f22092a73a5aaec4d2f8c54",
+    "integrity": "sha256-uIHFTTMJbcmIW+zVqDy3D7PtPzZPIgkqc6Wq7E0vjFQ="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "9801a7dde4106af5ec10c261cf4335cc6bec1cf98760f25829353d40f87906e6"
+  }
+}

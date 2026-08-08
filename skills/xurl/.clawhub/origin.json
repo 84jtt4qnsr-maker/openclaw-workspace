@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "xurl",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786187115204,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "6886a7bc58c1ddd6b0af4da05fb107205281872eb261befe4570ccfe73b16338",
+    "integrity": "sha256-aIanvFjB3dawr02gX7EHIFKBhy6yYb7+RXDM/nOxYzg="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "286fc0ca2a7a28b9a95b12a672c62740904f4f07bc3271e1d2d74e161a4c9396"
+  }
+}

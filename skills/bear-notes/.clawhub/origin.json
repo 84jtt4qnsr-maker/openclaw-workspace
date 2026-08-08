@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "bear-notes",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786186720419,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "4128987c843a3086149079ccdaa980594f7ea236f6a60f68fca22b6a0c38704f",
+    "integrity": "sha256-QSiYfIQ6MIYUkHnM2qmAWU9+ojb2pg9o/KIragw4cE8="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "d1d8b653e4d71a6450d9c3f2a9c2bf637ad8ae59a73e2a42830cff6f76977937"
+  }
+}

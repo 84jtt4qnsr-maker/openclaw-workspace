@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "eightctl",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786186752251,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "451bec1e72a399d594db4f0f1d0cd1436affdb349bd144dd91b31596f6c97ffc",
+    "integrity": "sha256-RRvsHnKjmdWU208PHQzRQ2r/2zSb0UTdkbMVlvbJf/w="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "1b9f4a871415be4d9d2bffbe454604359291bf528b07f202d4c1925786054028"
+  }
+}

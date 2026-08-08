@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "video-frames",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786187096725,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "86ef1a8e467ecd6ccf07f8190074da40c3137e4a53ac5000fa50fda6924d1863",
+    "integrity": "sha256-hu8ajkZ+zWzPB/gZAHTaQMMTfkpTrFAA+lD9ppJNGGM="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "7e24245498aca878d084aae61e6da9043fb52566346d3a547f6f391c9a11bde1"
+  }
+}

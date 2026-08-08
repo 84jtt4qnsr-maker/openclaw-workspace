@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "ordercli",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786187248820,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "1c35b6a52b4b8a8e78c6b1b673530266204f8ada1dfbbfe792277b4d10e46777",
+    "integrity": "sha256-HDW2pStLio54xrG2c1MCZiBPitod+7/nkid7TRDkZ3c="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "562f5716faa528b335be627ba00feaa369d0b1a7b41c9bf4e17594864c8b01ef"
+  }
+}

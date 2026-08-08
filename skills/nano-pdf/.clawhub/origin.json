@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "nano-pdf",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786186815449,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "189a7bd5e8a2c9f1178982e6c037dbc25a2461fdf80c0a82e0fd0954da806064",
+    "integrity": "sha256-GJp71eiiyfEXiYLmwDfbwlokYf34DAqC4P0JVNqAYGQ="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "4a19c3916062a0b2a303f929be2e11bc89ed8531b47fa565d7936a363f34d4ac"
+  }
+}

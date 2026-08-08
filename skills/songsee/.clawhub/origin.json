@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "registry": "https://clawhub.ai",
+  "slug": "songsee",
+  "installedVersion": "1.0.0",
+  "installedAt": 1786186939259,
+  "artifact": {
+    "kind": "archive",
+    "sha256": "a8c289a7cc0b4b267d49a9052bf19f59caabdef8ceff52b22e6ae7d316006a25",
+    "integrity": "sha256-qMKJp8wLSyZ9SakFK/GfWcqr3vjO/1KyLmrn0xYAaiU="
+  },
+  "skillFile": {
+    "path": "SKILL.md",
+    "sha256": "0b9e5821304ea2ee5fbd1087a2ebcc459d86bf4bc00adf976d07cd0c609da7b0"
+  }
+}
