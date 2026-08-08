@@ -1,0 +1,17 @@
+{
+  "defaultProvider": "text",
+  "singlePort": true,
+  "port": 1234,
+  "models": {
+    "text": {
+      "id": "qwen/qwen3.6-35b-a3b",
+      "type": "text",
+      "description": "テキスト用（普段使い・コーディング）"
+    },
+    "vision": {
+      "id": "qwen3.6-35b-a3b-mlx-vl-oq8",
+      "type": "vision",
+      "description": "マルチモーダル用（画像理解）"
+    }
+  }
+}

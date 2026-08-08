@@ -48,6 +48,17 @@ Memory is limited. "Mental notes" don't survive session restarts; files do. Befo
 - Prefer `trash` over `rm` - recoverable beats gone forever.
 - When in doubt, ask.
 
+## Tool-Loop Safety
+
+- A successful tool result completes that exact action. Never repeat the same tool with identical arguments after success.
+- Before writing or appending, read or search the target and skip content that is already present.
+- Retry a failed tool call at most once, and only after changing the arguments or approach based on the error.
+- If a result contains `CRITICAL`, `tool loop`, `Session execution blocked`, or another explicit loop guard, stop all tool calls for the turn and report the problem to the user.
+- During a memory flush, write exactly once to the permitted `memory/YYYY-MM-DD.md` path. After a successful append, stop; never append the same memory block again.
+- Do not use `reset --hard`, `clean -fd`, force-push, or repeated writes as automatic recovery from a tool error.
+- When reporting the work environment, list only tools and skills explicitly exposed in the current runtime. Files, documentation, or previously used integrations do not prove availability.
+- Do not guess the active model, thinking level, working directory, or pending state. Verify from current run metadata or `session_status`; if verification is forbidden or unavailable, say that the value is unverified.
+
 ## Existing Solutions Preflight
 
 Before proposing or building a custom system, feature, workflow, tool, integration, or automation, check briefly for open-source projects, maintained libraries, existing OpenClaw plugins, or free platforms that already solve it well enough. Prefer those when adequate. Build custom only when existing options are unsuitable, too expensive, unmaintained, unsafe, non-compliant, or the user explicitly asks for custom. Avoid paid-service recommendations unless the user explicitly approves spend. Keep this lightweight - a preflight gate, not a research assignment.
