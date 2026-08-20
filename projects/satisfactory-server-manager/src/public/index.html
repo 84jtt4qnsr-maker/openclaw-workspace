@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satisfactory Server Manager</title>
+<style>
+  :root {
+    --bg: #17191d; --panel: #22252b; --border: #33373f;
+    --text: #e8e6e3; --muted: #9aa0a6; --accent: #fa9549;
+    --ok: #5dbb63; --ng: #d9534f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.4rem; }
+  h1 span { color: var(--accent); }
+  section {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 20px; margin-bottom: 16px;
+  }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    background: var(--accent); color: #1b1b1b; border: 0; border-radius: 6px;
+    padding: 8px 16px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  }
+  button.secondary { background: #3a3f48; color: var(--text); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  label { display: block; margin: 10px 0 2px; color: var(--muted); font-size: 0.85rem; }
+  input {
+    width: 100%; max-width: 480px; background: #191b1f; color: var(--text);
+    border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px;
+    font-size: 0.95rem;
+  }
+  input[type="number"] { max-width: 140px; }
+  .badge {
+    display: inline-block; padding: 2px 12px; border-radius: 999px;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .badge.ok { background: rgba(93,187,99,.15); color: var(--ok); }
+  .badge.ng { background: rgba(217,83,79,.15); color: var(--ng); }
+  .hint { color: var(--muted); font-size: 0.82rem; margin-top: 6px; }
+  .checkline { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .checkline input { width: auto; }
+  .checkline span { font-size: 0.9rem; }
+  pre {
+    background: #0f1114; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; height: 300px; overflow: auto; font-size: 0.78rem;
+    white-space: pre-wrap; word-break: break-all; margin: 0;
+  }
+  #toast {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #2e3138; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 18px; display: none; max-width: 90vw;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Satisfactory</span> Server Manager</h1>
+
+  <section>
+    <h2>サーバー状態</h2>
+    <div class="row">
+      <span id="statusBadge" class="badge ng">確認中…</span>
+      <span id="statusDetail" class="hint"></span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="btnStart">起動</button>
+      <button id="btnStop" class="secondary">停止</button>
+      <button id="btnRestart" class="secondary">再起動</button>
+    </div>
+    <p class="hint" id="iniInfo"></p>
+  </section>
+
+  <section>
+    <h2>設定</h2>
+    <label for="maxPlayers">最大接続人数(MaxPlayers)— バニラの上限 4 人を超えられます</label>
+    <input type="number" id="maxPlayers" min="1" max="128" step="1">
+    <p class="hint">推奨: 8〜16。人数が増えるほどサーバー負荷(CPU・メモリ・回線)が上がります。</p>
+
+    <label for="gamePort">ゲームポート(UDP / 既定 7777)</label>
+    <input type="number" id="gamePort" min="1" max="65535">
+
+    <label for="serverDir">サーバーインストール先</label>
+    <input type="text" id="serverDir">
+
+    <label for="steamcmdPath">SteamCMD のパス</label>
+    <input type="text" id="steamcmdPath">
+
+    <div class="checkline">
+      <input type="checkbox" id="applyMaxPlayersOnStart">
+      <span>起動のたびに MaxPlayers を Game.ini へ再適用する(推奨)</span>
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="autoRestart">
+      <span>クラッシュ時に自動再起動する</span>
+    </div>
+
+    <div class="row" style="margin-top:14px">
+      <button id="btnSave">設定を保存</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>インストール / アップデート</h2>
+    <p class="hint">SteamCMD 経由で Satisfactory Dedicated Server(AppID 1690800)を導入・更新します。進捗は下のログに表示されます。</p>
+    <button id="btnInstall">インストール / アップデート実行</button>
+  </section>
+
+  <section>
+    <h2>ログ</h2>
+    <pre id="log"></pre>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let logCount = 0;
+let settingsLoaded = false;
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => (el.style.display = "none"), 4000);
+}
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body;
+}
+
+function renderStatus(s) {
+  const badge = $("statusBadge");
+  if (s.running) {
+    badge.textContent = "稼働中";
+    badge.className = "badge ok";
+    $("statusDetail").textContent = `PID ${s.pid} / 起動: ${new Date(s.startedAt).toLocaleString()}`;
+  } else {
+    badge.textContent = s.installing ? "アップデート中" : "停止中";
+    badge.className = "badge ng";
+    $("statusDetail").textContent = s.installed
+      ? ""
+      : "サーバー未インストール(下の「インストール / アップデート」を実行してください)";
+  }
+  $("btnStart").disabled = s.running || s.installing || !s.installed;
+  $("btnStop").disabled = !s.running;
+  $("btnRestart").disabled = !s.running;
+  $("btnInstall").disabled = s.running || s.installing;
+  $("iniInfo").textContent =
+    s.currentIniMaxPlayers !== null
+      ? `Game.ini の現在値: MaxPlayers=${s.currentIniMaxPlayers}`
+      : "Game.ini に MaxPlayers は未設定(初回起動時に自動適用されます)";
+
+  if (!settingsLoaded) {
+    const c = s.config;
+    $("maxPlayers").value = c.maxPlayers;
+    $("gamePort").value = c.gamePort;
+    $("serverDir").value = c.serverDir;
+    $("steamcmdPath").value = c.steamcmdPath;
+    $("applyMaxPlayersOnStart").checked = c.applyMaxPlayersOnStart;
+    $("autoRestart").checked = c.autoRestart;
+    settingsLoaded = true;
+  }
+}
+
+async function refresh() {
+  try {
+    renderStatus(await api("/api/status"));
+    const logs = await api(`/api/logs?since=${logCount}`);
+    if (logs.lines.length > 0) {
+      const el = $("log");
+      const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 8;
+      el.textContent += logs.lines.join("\n") + "\n";
+      if (atBottom) el.scrollTop = el.scrollHeight;
+    }
+    logCount = logs.total;
+  } catch (err) {
+    $("statusBadge").textContent = "接続エラー";
+    $("statusBadge").className = "badge ng";
+    $("statusDetail").textContent = err.message;
+  }
+}
+
+async function action(path, label) {
+  try {
+    await api(path, { method: "POST" });
+    toast(label + "しました");
+  } catch (err) {
+    toast("エラー: " + err.message);
+  }
+  refresh();
+}
+
+$("btnStart").onclick = () => action("/api/server/start", "起動");
+$("btnStop").onclick = () => action("/api/server/stop", "停止");
+$("btnRestart").onclick = () => action("/api/server/restart", "再起動");
+$("btnInstall").onclick = () => action("/api/install", "インストールを開始");
+
+$("btnSave").onclick = async () => {
+  try {
+    await api("/api/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        maxPlayers: Number($("maxPlayers").value),
+        gamePort: Number($("gamePort").value),
+        serverDir: $("serverDir").value,
+        steamcmdPath: $("steamcmdPath").value,
+        applyMaxPlayersOnStart: $("applyMaxPlayersOnStart").checked,
+        autoRestart: $("autoRestart").checked
+      })
+    });
+    toast("設定を保存しました。稼働中の場合は再起動で反映されます");
+  } catch (err) {
+    toast("エラー: " + err.message);
+  }
+  refresh();
+};
+
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
