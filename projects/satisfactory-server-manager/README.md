@@ -51,6 +51,22 @@ npm start
 
 ポートを変更した場合は読み替えてください。LAN 内だけで遊ぶ場合は開放不要です。
 
+## XServer GAMEs(マネージド型)の場合
+
+XServer GAMEs は SSH・コンソールが使えないマネージド型サービスのため、
+スクリプトではなく**ゲームパネルのファイルマネージャ**で設定します:
+
+1. ゲームパネルでサーバーを停止
+2. ファイルマネージャで `satisfactory/FactoryGame/Saved/Config/LinuxServer/Game.ini` を開く
+3. 末尾に以下を追記(ファイルが無ければ新規作成)して保存:
+   ```ini
+   [/Script/Engine.GameSession]
+   MaxPlayers=8
+   ```
+4. サーバーを起動
+
+再起動時の自動アップデートで設定が初期化された場合は、同じ編集を再度行う。
+
 ## 公式 Satisfactory イメージを使う場合(XServer VPS for Game など)
 
 VPS 側で公式の Satisfactory アプリイメージを使っている場合、サーバー本体は導入済みなので、
