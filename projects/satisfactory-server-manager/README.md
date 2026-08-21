@@ -51,6 +51,22 @@ npm start
 
 ポートを変更した場合は読み替えてください。LAN 内だけで遊ぶ場合は開放不要です。
 
+## 公式 Satisfactory イメージを使う場合(XServer VPS for Game など)
+
+VPS 側で公式の Satisfactory アプリイメージを使っている場合、サーバー本体は導入済みなので、
+4人超設定だけを行う専用スクリプト `scripts/set-maxplayers-official.sh` を使います:
+
+```bash
+# VPS に SSH(またはコンソール)で root ログインし、スクリプトを置いて:
+bash set-maxplayers-official.sh 8   # ← 最大人数
+```
+
+Game.ini の場所を自動検出し、MaxPlayers を書き換えてサーバー
+(`satisfactory-server.service`)を再起動します。何度実行しても安全(冪等)です。
+
+> 注意: 公式イメージはサーバー再起動時に自動アップデートが走ります。
+> アップデートで設定が初期化された場合は、このスクリプトをもう一度実行してください。
+
 ## VPS でホストする場合(XServer VPS など・Ubuntu)
 
 Ubuntu の VPS なら、同梱のスクリプトで一括セットアップできます:
