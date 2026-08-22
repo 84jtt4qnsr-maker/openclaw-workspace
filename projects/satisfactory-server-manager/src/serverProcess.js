@@ -73,10 +73,14 @@ export class ServerProcess extends EventEmitter {
       );
     }
 
+    // Game.ini への書き込みに加えて起動パラメータでも MaxPlayers を渡す。
+    // サーバーが終了時に ini を上書きして設定が消えても、こちらは影響を受けない
+    // (https://satisfactory.wiki.gg/wiki/Dedicated_servers/Configuration_files)
     const args = [
       "-log",
       "-unattended",
       `-Port=${config.gamePort}`,
+      `-ini:Game:[/Script/Engine.GameSession]:MaxPlayers=${config.maxPlayers}`,
       ...config.extraArgs
     ];
     this.pushLog("manager", `起動: ${exe} ${args.join(" ")}`);
