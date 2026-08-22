@@ -83,6 +83,15 @@ Game.ini の場所を自動検出し、MaxPlayers を書き換えてサーバー
 > 注意: 公式イメージはサーバー再起動時に自動アップデートが走ります。
 > アップデートで設定が初期化された場合は、このスクリプトをもう一度実行してください。
 
+> **動作確認済み(2026-08)**: XServer VPS for Game の Satisfactory イメージで、
+> `Game.ini`(`/home/steam/Satisfactory/FactoryGame/Saved/Config/LinuxServer/Game.ini`)に
+> MaxPlayers を書き込み → `satisfactory-server.service` 再起動で、ゲーム内の人数表記が
+> 8 人になることを確認。SSH がパスワード認証拒否の場合は、パネルのシリアルコンソールから
+> `printf 'PermitRootLogin yes\nPasswordAuthentication yes\n' > /etc/ssh/sshd_config.d/00-local.conf && systemctl restart ssh`
+> で開通できる。
+> なお **XServer GAMEs(マネージド型)では Game.ini を編集しても反映されなかった**(管理
+> システム側で固定されている模様)。4人超が目的なら VPS 系プランを選ぶこと。
+
 ## VPS でホストする場合(XServer VPS など・Ubuntu)
 
 Ubuntu の VPS なら、同梱のスクリプトで一括セットアップできます:
